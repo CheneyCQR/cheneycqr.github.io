@@ -1,59 +1,111 @@
-/* ===== 主题色：只改 --accent 就能换颜色 ===== */
+/* =====================================================================
+   字体文件：都放在 fonts/ 文件夹，不依赖外部网站，国内访问也正常
+   ===================================================================== */
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+/* 备选标题字体（见下方“换字体”说明） */
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+/* =====================================================================
+   主题设置：颜色和字体都在这里改
+   ===================================================================== */
 :root {
-  --accent: #275d38;          /* University of Alberta 绿 */
-  --text: #1f2328;
-  --muted: #5f6b76;
-  --line: #e3e6ea;
-  --bg: #ffffff;
-  --card: #f5f7f8;
+  /* ---- 换字体：把下面两行替换成其他方案的两行即可 ----
+     方案 C+ 柔和 Fraunces: --font-display: "Fraunces";           --display-weight: 600;
+     方案 E  Instrument Serif:      --font-display: "Instrument Serif";   --display-weight: 400;
+     方案 F  Cormorant Garamond（当前）:    --font-display: "Cormorant Garamond"; --display-weight: 600;
+     方案 G  Playfair Display:      --font-display: "Playfair Display";   --display-weight: 700;  */
+  --font-display: "Cormorant Garamond";
+  --display-weight: 600;
+
+  --font-body: "Inter", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* ---- 颜色：--accent 是强调色（斜体字、小标题、按钮） ---- */
+  --accent: #6a4c38;      /* 深咖啡棕，和方案 F 的书卷气搭配 */
+  --text: #22201d;
+  --muted: #6b665f;
+  --line: #e6e1d8;
+  --bg: #fbfaf7;          /* 暖白纸张色 */
+  --card: #f3efe8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #7cc49a;
-    --text: #e6e8eb;
-    --muted: #9aa4ae;
-    --line: #2c3238;
-    --bg: #14181c;
-    --card: #1c2126;
+    --accent: #d4b296;
+    --text: #ece7df;
+    --muted: #a49d93;
+    --line: #34302b;
+    --bg: #171513;
+    --card: #221f1c;
   }
 }
 
+/* Fraunces 的“柔和”字形，对其他字体没有影响 */
+h1, h2, h3, .hobby h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: var(--display-weight);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+::selection { background: var(--accent); color: var(--bg); }
 
-/* ===== 两栏布局：左侧个人信息固定，右侧内容滚动 ===== */
+/* =====================================================================
+   布局：左侧个人信息固定，右侧内容滚动
+   ===================================================================== */
 .layout {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 56px 28px;
+  padding: 64px 32px;
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 56px;
+  grid-template-columns: 250px 1fr;
+  gap: 72px;
 }
 
 .profile {
   position: sticky;
-  top: 56px;
+  top: 64px;
   align-self: start;
-  text-align: center;
 }
 
 .avatar-wrap {
   position: relative;
-  width: 168px;
-  height: 168px;
-  margin: 0 auto 16px;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 22px;
+}
+.avatar-wrap::after {                 /* 头像后面错位的装饰圆环 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(8px, 8px);
+  z-index: -1;
 }
 .avatar {
   width: 100%;
@@ -68,53 +120,93 @@ a:hover { text-decoration: underline; }
   height: 100%;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  font-size: 48px;
-  font-weight: 600;
+  color: var(--bg);
+  font-family: var(--font-display), serif;
+  font-size: 52px;
   align-items: center;
   justify-content: center;
 }
 .avatar-wrap.no-img .avatar { display: none; }
 .avatar-wrap.no-img .avatar-fallback { display: flex; }
 
-.profile h1 { font-size: 1.6rem; margin: 0 0 6px; }
-.role { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+.profile h1 {
+  font-size: 2.9rem;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+}
+h1 em, h2 em { font-style: italic; color: var(--accent); }
+
+.role { color: var(--muted); font-size: 0.9rem; line-height: 1.55; margin: 0 0 18px; }
 
 .contact {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 28px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 16px;
-  font-size: 0.95rem;
+  gap: 6px 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
-/* ===== 各板块 ===== */
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.toc a { color: var(--muted); }
+.toc a:hover { color: var(--accent); text-decoration: none; }
+
+/* =====================================================================
+   各板块
+   ===================================================================== */
 main { min-width: 0; }
 
-section { margin-bottom: 44px; }
+section { margin-bottom: 64px; scroll-margin-top: 32px; }
+
+.label {                               /* “01 — Introduction” 小标签 */
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
 h2 {
-  font-size: 1.3rem;
-  margin: 0 0 16px;
-  padding-bottom: 6px;
+  font-size: 2.45rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
-.note { color: var(--muted); font-size: 0.9rem; margin-top: -8px; }
+.lead { font-size: 1.08rem; }
+
+.note { color: var(--muted); font-size: 0.88rem; margin-top: -8px; }
 
 .news { list-style: none; padding: 0; margin: 0; }
-.news li { margin-bottom: 6px; display: flex; gap: 12px; }
-.news .date { flex-shrink: 0; min-width: 72px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.news li { display: flex; gap: 16px; margin-bottom: 8px; }
+.news .date {
+  flex-shrink: 0;
+  min-width: 76px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
 
-/* ===== 论文：左图右文 ===== */
+/* ---------- 论文：左图右文 ---------- */
 .pub {
   display: grid;
   grid-template-columns: 220px 1fr;
-  gap: 22px;
-  padding: 18px 0;
+  gap: 26px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .pub:last-of-type { border-bottom: none; }
@@ -122,12 +214,14 @@ h2 {
 .pub-thumb {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--card);
   border: 1px solid var(--line);
   align-self: start;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+.pub:hover .pub-thumb { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .pub-thumb img {
   width: 100%;
   height: 100%;
@@ -147,52 +241,132 @@ h2 {
 .pub-thumb.no-img img { display: none; }
 .pub-thumb.no-img .thumb-fallback { display: flex; }
 
-.pub-body h3 { font-size: 1.02rem; line-height: 1.4; margin: 0 0 6px; }
-.pub-body p { margin: 0 0 3px; font-size: 0.93rem; }
+.pub-body h3 {
+  font-size: 1.42rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.pub-body p { margin: 0 0 3px; font-size: 0.92rem; }
 .authors { color: var(--muted); }
 .authors strong { color: var(--text); }
 .venue { color: var(--muted); }
 .links a {
   display: inline-block;
-  margin-top: 6px;
-  padding: 1px 10px;
+  margin-top: 8px;
+  padding: 1px 12px;
   border: 1px solid var(--accent);
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 .links a:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
 
-/* ===== 经历类条目：标题 + 右侧日期 ===== */
+/* ---------- 经历类条目：标题 + 右侧日期 ---------- */
 .entries { list-style: none; padding: 0; margin: 0; }
-.entries li { margin-bottom: 12px; }
+.entries li { margin-bottom: 14px; }
 .entry-head {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 .entry-head .date {
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-variant-numeric: tabular-nums;
+  padding-top: 2px;
 }
-.entry-sub { color: var(--muted); font-size: 0.93rem; }
+.entry-sub { color: var(--muted); font-size: 0.92rem; }
+
+.skills { margin-top: 24px; color: var(--muted); font-size: 0.92rem; }
+.skills strong { color: var(--text); }
+
+/* ---------- 爱好：文字 + 多图画廊 ---------- */
+.hobby {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 26px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hobby:last-child { border-bottom: none; }
+.hobby h3 {
+  font-size: 1.95rem;
+  font-style: italic;
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+.hobby-text p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  cursor: zoom-in;
+  background: var(--card);
+  transition: transform .25s ease, filter .25s ease;
+}
+.gallery img:hover { transform: scale(1.03); filter: brightness(1.05); }
+.gallery.empty::before {               /* 还没放图片时显示的提示 */
+  content: "Photos coming soon";
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 105px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+/* 放大查看 */
+#lightbox {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+  cursor: zoom-out;
+}
+#lightbox::backdrop { background: rgba(20, 18, 16, .85); }
+#lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 6px;
+}
 
 footer {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
-/* ===== 手机 / 窄屏 ===== */
-@media (max-width: 820px) {
-  .layout { grid-template-columns: 1fr; gap: 32px; padding: 32px 18px; }
-  .profile { position: static; }
-  .avatar-wrap { width: 128px; height: 128px; }
+/* =====================================================================
+   手机 / 窄屏
+   ===================================================================== */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 40px; padding: 36px 20px; }
+  .profile { position: static; text-align: center; }
+  .avatar-wrap { width: 128px; height: 128px; margin: 0 auto 20px; }
+  .contact { justify-content: center; }
+  .toc { display: none; }
+  h2 { font-size: 2.1rem; }
 }
-@media (max-width: 560px) {
-  .pub { grid-template-columns: 1fr; gap: 12px; }
+@media (max-width: 600px) {
+  .pub, .hobby { grid-template-columns: 1fr; gap: 14px; }
   .pub-thumb { max-width: 360px; }
   .entry-head { flex-direction: column; gap: 0; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
 }

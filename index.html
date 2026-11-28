@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Qirong Chen · Ph.D. Student, University of Alberta</title>
   <meta name="description" content="Qirong Chen — Ph.D. student in Construction Engineering and Management at the University of Alberta. Research on AI for construction safety and high-precision steel structure assembly.">
+  <link rel="preload" href="fonts/cormorant-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // 图片加载失败时的处理（不用改）
+    function noImg(el) { el.parentElement.classList.add('no-img'); }
+    function dropImg(el) {
+      var g = el.parentElement; el.remove();
+      if (!g.querySelector('img')) g.classList.add('empty');
+    }
+  </script>
 </head>
 <body>
   <div class="layout">
@@ -13,30 +23,36 @@
     <!-- ========== 左侧个人信息栏（手机上显示在顶部） ========== -->
     <aside class="profile">
       <div class="avatar-wrap">
-        <!-- 把头像命名为 avatar.jpg 放进 images 文件夹；没有头像时显示姓名缩写 -->
-        <img src="images/avatar.jpg" alt="Qirong Chen" class="avatar"
-             onerror="this.parentElement.classList.add('no-img')">
+        <img src="images/avatar.jpg" alt="Qirong Chen" class="avatar" onerror="noImg(this)">
         <span class="avatar-fallback">QC</span>
       </div>
-      <h1>Qirong Chen</h1>
-      <p class="role">Ph.D. Student<br>Construction Engineering and Management<br>University of Alberta</p>
+      <h1>Qirong <em>Chen</em></h1>
+      <p class="role">Ph.D. Student<br>Construction Engineering &amp; Management<br>University of Alberta</p>
       <ul class="contact">
         <li><a href="mailto:qirong4@ualberta.ca">Email</a></li>
         <li><a href="https://linkedin.com/in/qirongchen/">LinkedIn</a></li>
         <!-- 有了再取消注释并填上链接：
         <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li>
         <li><a href="https://orcid.org/XXXX">ORCID</a></li>
-        <li><a href="files/CV_Qirong_Chen.pdf">CV (PDF)</a></li>
+        <li><a href="files/CV_Qirong_Chen.pdf">CV</a></li>
         -->
       </ul>
+      <nav class="toc">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+      </nav>
     </aside>
 
     <!-- ========== 右侧主体内容 ========== -->
     <main>
 
       <section id="about">
-        <h2>About</h2>
-        <p>
+        <p class="label">01 — Introduction</p>
+        <h2>About <em>me</em></h2>
+        <p class="lead">
           I am a Ph.D. student in Construction Engineering and Management at the
           <strong>University of Alberta</strong>, Canada, starting in September 2026.
           I received my M.Eng. in Civil Engineering from <strong>Chongqing University</strong>
@@ -51,25 +67,25 @@
       </section>
 
       <section id="news">
-        <h2>News</h2>
+        <p class="label">02 — Updates</p>
+        <h2>Recent <em>news</em></h2>
         <ul class="news">
-          <li><span class="date">Sep 2026</span> Started my Ph.D. at the University of Alberta.</li>
-          <li><span class="date">2026</span> Paper published in <em>Engineering Applications of Artificial Intelligence</em>.</li>
-          <li><span class="date">2026</span> Paper published in <em>Computers in Industry</em>.</li>
+          <li><span class="date">Sep 2026</span><span>Started my Ph.D. at the University of Alberta.</span></li>
+          <li><span class="date">2026</span><span>Paper published in <em>Engineering Applications of Artificial Intelligence</em>.</span></li>
+          <li><span class="date">2026</span><span>Paper published in <em>Computers in Industry</em>.</span></li>
         </ul>
       </section>
 
       <section id="publications">
-        <h2>Publications</h2>
-        <p class="note"><strong>Qirong Chen</strong> marks me.</p>
+        <p class="label">03 — Selected Work</p>
+        <h2><em>Publications</em></h2>
+        <p class="note"><strong>Q. Chen</strong> in bold marks me.</p>
 
-        <!-- 每篇论文：左边一张缩略图（images/pub1.jpg ...），右边是信息。
-             图片建议横向 16:10，例如 800×500 像素；没放图时显示灰色占位框。 -->
+        <!-- 每篇论文：左边缩略图（images/pub1.jpg ...），右边信息 -->
 
         <article class="pub">
           <div class="pub-thumb">
-            <img src="images/pub1.jpg" alt="Graphical abstract: trimming allowance decision support"
-                 onerror="this.parentElement.classList.add('no-img')">
+            <img src="images/pub1.jpg" alt="Graphical abstract: trimming allowance decision support" onerror="noImg(this)">
             <span class="thumb-fallback">Figure</span>
           </div>
           <div class="pub-body">
@@ -82,8 +98,7 @@
 
         <article class="pub">
           <div class="pub-thumb">
-            <img src="images/pub2.jpg" alt="Framework: LLM-driven multi-agent safety training with knowledge graph"
-                 onerror="this.parentElement.classList.add('no-img')">
+            <img src="images/pub2.jpg" alt="Framework: LLM-driven multi-agent safety training with knowledge graph" onerror="noImg(this)">
             <span class="thumb-fallback">Figure</span>
           </div>
           <div class="pub-body">
@@ -96,8 +111,7 @@
 
         <article class="pub">
           <div class="pub-thumb">
-            <img src="images/pub3.jpg" alt="PPE violation detection on construction video clips"
-                 onerror="this.parentElement.classList.add('no-img')">
+            <img src="images/pub3.jpg" alt="PPE violation detection on construction video clips" onerror="noImg(this)">
             <span class="thumb-fallback">Figure</span>
           </div>
           <div class="pub-body">
@@ -110,7 +124,8 @@
       </section>
 
       <section id="research">
-        <h2>Research Projects</h2>
+        <p class="label">04 — Projects</p>
+        <h2>Research <em>experience</em></h2>
         <p class="note">Core member in all projects below.</p>
         <ul class="entries">
           <li>
@@ -133,7 +148,8 @@
       </section>
 
       <section id="education">
-        <h2>Education</h2>
+        <p class="label">05 — Background</p>
+        <h2><em>Education</em></h2>
         <ul class="entries">
           <li>
             <div class="entry-head"><span class="t"><strong>University of Alberta</strong>, Edmonton, Canada</span><span class="date">Sep 2026 – Present</span></div>
@@ -151,7 +167,8 @@
       </section>
 
       <section id="awards">
-        <h2>Honors and Awards</h2>
+        <p class="label">06 — Recognition</p>
+        <h2>Honors &amp; <em>awards</em></h2>
         <ul class="entries">
           <li>
             <div class="entry-head"><span class="t"><strong>Third Prize</strong>, 3rd China Postgraduate Carbon Neutrality Innovation and Creativity Competition</span><span class="date">2024</span></div>
@@ -175,7 +192,8 @@
       </section>
 
       <section id="service">
-        <h2>Academic Service</h2>
+        <p class="label">07 — Community</p>
+        <h2>Academic <em>service</em></h2>
         <ul class="entries">
           <li>
             <div class="entry-head"><span class="t"><strong>Volunteer</strong>, International Summer Camp, School of Civil Engineering, Chongqing University</span><span class="date">Jun 2025 – Jul 2025</span></div>
@@ -184,15 +202,75 @@
             <div class="entry-head"><span class="t"><strong>Chairman</strong>, BIM Students Forum</span><span class="date">May 2023 – Oct 2024</span></div>
           </li>
         </ul>
+        <p class="skills"><strong>Skills</strong> — Python, Revit, AutoCAD, Origin, Photoshop, Illustrator, Premiere Pro</p>
       </section>
 
-      <section id="skills">
-        <h2>Skills</h2>
-        <p><strong>Programming &amp; Software:</strong> Python, Revit, AutoCAD, Origin, Photoshop, Illustrator, Premiere Pro</p>
+      <!-- ========== 爱好：每个爱好可以放任意多张图片 ==========
+           图片放在 images/hobbies/ 文件夹里。
+           想加一张：复制一行 <img ...>，改文件名和 alt 说明即可。
+           文件不存在的图片会自动隐藏，所以多留几行也没关系。
+           点击图片可以放大查看。 -->
+      <section id="interests">
+        <p class="label">08 — Beyond Research</p>
+        <h2>Life &amp; <em>interests</em></h2>
+
+        <div class="hobby">
+          <div class="hobby-text">
+            <h3>Reading</h3>
+            <p>Classic novels from China and around the world, sociology, and psychology.</p>
+          </div>
+          <div class="gallery">
+            <img src="images/hobbies/reading-1.jpg" alt="Reading" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/reading-2.jpg" alt="Reading" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/reading-3.jpg" alt="Reading" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/reading-4.jpg" alt="Reading" loading="lazy" onerror="dropImg(this)">
+          </div>
+        </div>
+
+        <div class="hobby">
+          <div class="hobby-text">
+            <h3>Running</h3>
+            <p>Staying active on foot, one run at a time.</p>
+          </div>
+          <div class="gallery">
+            <img src="images/hobbies/running-1.jpg" alt="Running" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/running-2.jpg" alt="Running" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/running-3.jpg" alt="Running" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/running-4.jpg" alt="Running" loading="lazy" onerror="dropImg(this)">
+          </div>
+        </div>
+
+        <div class="hobby">
+          <div class="hobby-text">
+            <h3>Cycling</h3>
+            <p>Exploring on two wheels.</p>
+          </div>
+          <div class="gallery">
+            <img src="images/hobbies/cycling-1.jpg" alt="Cycling" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/cycling-2.jpg" alt="Cycling" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/cycling-3.jpg" alt="Cycling" loading="lazy" onerror="dropImg(this)">
+            <img src="images/hobbies/cycling-4.jpg" alt="Cycling" loading="lazy" onerror="dropImg(this)">
+          </div>
+        </div>
       </section>
 
       <footer>© 2026 Qirong Chen · Last updated Nov 2026</footer>
     </main>
   </div>
+
+  <!-- 点击爱好图片放大查看（不用改） -->
+  <dialog id="lightbox"><img alt=""></dialog>
+  <script>
+    var box = document.getElementById('lightbox');
+    document.querySelectorAll('.gallery').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        if (e.target.tagName !== 'IMG') return;
+        box.querySelector('img').src = e.target.src;
+        box.querySelector('img').alt = e.target.alt;
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', function () { box.close(); });
+  </script>
 </body>
 </html>
